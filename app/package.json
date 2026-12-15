@@ -1,0 +1,19 @@
+{
+  "name": "autorobot",
+  "productName": "AutoRobot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Language models design small robots you can 3D print",
+  "author": "Mingshan He <56861752+MingshanHe@users.noreply.github.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/MingshanHe/AutoRobot",
+  "repository": "github:MingshanHe/AutoRobot",
+  "main": "main.js",
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

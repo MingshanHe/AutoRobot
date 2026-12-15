@@ -1,0 +1,35 @@
+# Across-flats width and maximum thickness height follow ISO 4032. Screw length on through-hole interfaces includes the nut thickness.
+id: fastener/nut-m2
+title: M2 hex nut
+kind: standard
+category: nut
+dims_source: official
+spec: {size: M2, width: 4.0, height: 1.6}
+---
+id: fastener/nut-m2.5
+title: M2.5 hex nut
+kind: standard
+category: nut
+dims_source: official
+spec: {size: M2.5, width: 5.0, height: 2.0}
+---
+id: fastener/nut-m3
+title: M3 hex nut
+kind: standard
+category: nut
+dims_source: official
+spec: {size: M3, width: 5.5, height: 2.4}
+---
+id: fastener/nut-m4
+title: M4 hex nut
+kind: standard
+category: nut
+dims_source: official
+spec: {size: M4, width: 7.0, height: 3.2}
+---
+id: fastener/nut-m5
+title: M5 hex nut
+kind: standard
+category: nut
+dims_source: official
+spec: {size: M5, width: 8.0, height: 4.7}

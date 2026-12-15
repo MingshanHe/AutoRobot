@@ -1,0 +1,12 @@
+id: fusion
+version: 1.0.0
+api: 1
+place: after
+title: Fusion
+summary: Builds native features in Autodesk Fusion and compares them.
+needs: [assembly-geometry]
+enabled: false
+caveat: Tested with a simulated Fusion only, not with the real program. Open an empty document first.
+order: 20
+settings:
+  port: {type: number, title: Port, default: 0, help: 0 finds it automatically between 27175 and 27186}

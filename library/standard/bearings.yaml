@@ -1,0 +1,40 @@
+# Bearings are given by spec only; the shape and the two end-face interfaces are generated.
+id: bearing/mr128zz
+title: Ball bearing MR128ZZ
+kind: standard
+category: bearing
+color: "#aab0b8"
+mass_g: 1.2
+dims_source: official
+spec: {bore_d: 8, outer_d: 12, width: 3.5}
+notes: Dimensions are nominal; mass is an estimate.
+---
+id: bearing/623zz
+title: Ball bearing 623ZZ
+kind: standard
+category: bearing
+color: "#aab0b8"
+mass_g: 1.6
+dims_source: official
+spec: {bore_d: 3, outer_d: 10, width: 4}
+notes: Dimensions are nominal; mass is an estimate.
+---
+id: bearing/625zz
+title: Ball bearing 625ZZ
+kind: standard
+category: bearing
+color: "#aab0b8"
+mass_g: 5
+dims_source: official
+spec: {bore_d: 5, outer_d: 16, width: 5}
+notes: Dimensions are nominal; mass is an estimate.
+---
+id: bearing/608zz
+title: Ball bearing 608ZZ
+kind: standard
+category: bearing
+color: "#aab0b8"
+mass_g: 12
+dims_source: official
+spec: {bore_d: 8, outer_d: 22, width: 7}
+notes: Dimensions are nominal; mass is an estimate.

@@ -1,0 +1,9 @@
+AutoRobot
+Copyright 2026 Mingshan He
+
+Licensed under the Apache License, Version 2.0.
+
+AutoRobot uses software and fonts made by other people, among them Python, Electron, MuJoCo, three.js, NumPy, SciPy,
+Manifold and the font PT Sans. The files that are kept in this repository are listed with their versions and licences in
+app/renderer/vendor/README.md. The Python packages are named in pyproject.toml and the Node packages in app/package.json;
+each of them comes with its own licence when it is installed.

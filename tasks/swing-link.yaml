@@ -1,0 +1,19 @@
+id: swing-link
+order: 1
+title: Swing link
+summary: One servo swings a 120 mm link with a load at its end.
+tests: Fits and screw holes
+status: ready
+prompt: |
+  A link on the desk that one servo swings from side to side in a vertical plane.
+  The base lies flat on the desk and the output shaft is horizontal.
+  The end of the link is 120 mm from the shaft and carries 100 g.
+  It swings through at least 120° and back in 6 seconds or less.
+contract: {ground: base.ground, tip: link.tip}
+goals:
+  - {kind: servos, min: 1, max: 1}
+  - {kind: payload, frame: tip, mass_g: 100}
+  - {kind: radius, frame: tip, mm: 120, tol: 0.5}
+  - {kind: joint_range, min_deg: 120}
+  - {kind: axis_horizontal, tol_deg: 2}
+  - {kind: duration, max_s: 6}

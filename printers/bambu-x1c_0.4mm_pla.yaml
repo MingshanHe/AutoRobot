@@ -1,0 +1,19 @@
+title: Bambu Lab X1C · 0.4 mm · PLA
+machine:
+  nozzle_mm: 0.4
+  line_width_mm: 0.42
+  layer_height_mm: 0.2
+  build_volume_mm: [256, 256, 256]
+  max_overhang_deg: 45
+process:
+  walls: 3
+  infill: 0.25
+  effective_flow_mm3_s: 8     # rough figure for time estimates, not a slicer result
+material:
+  name: PLA
+  density_g_cm3: 1.24
+tolerance:                      # estimates. After measuring them on your printer, set measured to true
+  measured: false
+  slide_per_side_mm: 0.2
+  press_interference_mm: 0.1
+  hole_shrink_mm: 0.2

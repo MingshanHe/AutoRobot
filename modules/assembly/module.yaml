@@ -1,0 +1,8 @@
+id: assembly
+version: 1.0.0
+api: 1
+place: checks
+title: Assembly
+summary: Holes line up, loops close and nothing overlaps.
+needs: [assembly-geometry]
+order: 20

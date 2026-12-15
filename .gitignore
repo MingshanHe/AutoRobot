@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Node and build output
+node_modules/
+dist/
+build/
+!/app/build/
+*.lnk
+
+# Local data and secrets never belong in this repository
+.env
+.env.*
+*.db
+*.db-*
+/data/
+/.autorobot/
+*.pem
+*.key
+*.pfx
+
+# Personal files in the project folder
+/.claude/
+/*.pdf
+/config/workspace.yaml
+/config/evaluator.lock
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Notes of the project owner
+/docs/讨论.md
+/docs/plan/

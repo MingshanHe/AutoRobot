@@ -1,0 +1,36 @@
+# Steel dowel pins, nominal diameter and length (ISO 2338 series). Pins are given by spec only; the shape is generated. Mass uses the density of steel.
+id: pin/3x16
+title: Dowel pin 3 × 16
+kind: standard
+category: pin
+color: "#aab0b8"
+mass_g: 0.9
+dims_source: official
+spec: {d: 3, length: 16}
+---
+id: pin/3x20
+title: Dowel pin 3 × 20
+kind: standard
+category: pin
+color: "#aab0b8"
+mass_g: 1.1
+dims_source: official
+spec: {d: 3, length: 20}
+---
+id: pin/4x20
+title: Dowel pin 4 × 20
+kind: standard
+category: pin
+color: "#aab0b8"
+mass_g: 2.0
+dims_source: official
+spec: {d: 4, length: 20}
+---
+id: pin/5x24
+title: Dowel pin 5 × 24
+kind: standard
+category: pin
+color: "#aab0b8"
+mass_g: 3.7
+dims_source: official
+spec: {d: 5, length: 24}

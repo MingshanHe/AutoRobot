@@ -1,0 +1,8 @@
+id: print-files
+version: 1.0.0
+api: 1
+place: after
+title: Print files
+summary: STL, 3MF, parts list and assembly notes.
+needs: [assembly-geometry]
+order: 10

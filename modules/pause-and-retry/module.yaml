@@ -1,0 +1,9 @@
+id: pause-and-retry
+version: 1.0.0
+api: 1
+place: loop
+title: Pause and retry
+summary: Waits when the provider limits requests or the network is down.
+order: 40
+settings:
+  tries: {type: number, title: Tries before it waits for you, default: 5}

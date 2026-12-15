@@ -1,0 +1,13 @@
+id: simulation
+version: 1.0.0
+api: 1
+place: checks
+title: Simulation
+summary: Torque, tracking, collisions and your goals, with MuJoCo.
+needs: [assembly-geometry]
+provides: [simulation]
+caveat: Stiffness and friction of the servos are estimates.
+order: 40
+settings:
+  tracking_limit_deg: {type: number, title: Largest tracking error (RMS), default: 3, unit: "°"}
+  peak_torque_ratio: {type: number, title: Largest peak torque, default: 0.5, unit: of stall, help: "Continuous torque has its own limit, set for each servo in the library"}

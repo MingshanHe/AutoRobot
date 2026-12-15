@@ -1,0 +1,16 @@
+id: planar-arm
+order: 2
+title: Planar arm
+summary: Two servos move a tip around a circle in a vertical plane.
+tests: Two joints in series, torque
+status: ready
+prompt: |
+  A small arm with two servos that draws a circle in the vertical xz plane. It has a base, an upper arm and a forearm, and both joint axes are horizontal.
+  The base lies flat on the desk. The world origin is the mounting face of the base, with z pointing up.
+  The tip follows a circle of 50 mm diameter around x = 90 mm, z = 110 mm, within 2 mm. It carries 30 g and takes 8 seconds or less for one round.
+contract: {ground: base.ground, tip: forearm.tip}
+goals:
+  - {kind: servos, min: 2, max: 2}
+  - {kind: payload, frame: tip, mass_g: 30}
+  - {kind: path, frame: tip, plane: xz, path: {shape: circle, center: [90, 110], r: 25}, tol: 2}
+  - {kind: duration, max_s: 8}

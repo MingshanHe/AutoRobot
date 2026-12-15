@@ -1,0 +1,21 @@
+id: board/raspberry-pi-4b
+title: Raspberry Pi 4 Model B
+kind: hardware
+category: board
+color: "#2f7d4f"
+mass_g: 46
+dims_source: official
+features:
+  - {id: pcb, shape: plate, size: [85, 56, 1.4], r: 3, at: [0, 0, 0]}
+  - {id: tall, shape: box, size: [21, 52, 16], at: [32, 0, 1.4]}
+interfaces:
+  bottom:
+    title: Mounting holes on the underside
+    at: [0, 0, 0]
+    z: [0, 0, -1]
+    x: [1, 0, 0]
+    holes: {screw: M2.5, at: [[-39, 24.5], [19, 24.5], [-39, -24.5], [19, -24.5]], kind: through, max_depth: 1.4}
+electrical: {voltage_v: 5, peak_current_a: 3}
+notes: Board outline 85 x 56 and mounting hole spacing 58 x 49 are from the official mechanical drawing; component height is a simplified shape.
+sources:
+  - {what: "Board outline and hole positions", ref: "Raspberry Pi 4 Model B mechanical drawing"}

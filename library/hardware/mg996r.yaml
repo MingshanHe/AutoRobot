@@ -1,0 +1,31 @@
+id: towerpro/mg996r
+title: MG996R servo (with disc horn)
+kind: hardware
+category: servo
+color: "#2c2f34"
+# Outline 40.7 x 19.7 x 42.9 mm, torque and speed are from the public datasheet; shaft position, mounting-ear height, hole spacing and horn size are estimates.
+# Frame: origin at the shaft centre on the outer face of the horn, z along the output shaft outwards, x along the long side of the body.
+dims_source: estimate
+mass_g: 55
+features:
+  - {id: body, shape: box, size: [40.7, 19.7, 36], at: [-10.35, 0, -43]}
+  - {id: ears, shape: box, size: [54.5, 19.7, 2.5], at: [-10.35, 0, -15]}
+  - {id: shaft, shape: cylinder, d: 6, h: 4, at: [0, 0, -8]}
+  - {id: horn, shape: cylinder, d: 20, h: 5, at: [0, 0, -5]}
+interfaces:
+  output:
+    title: Disc horn
+    rotates: true
+    x: [1, 0, 0]
+    holes: {screw: M3, at: [[7, 0], [0, 7], [-7, 0], [0, -7]], kind: tapped, max_depth: 5, center_relief_d: 7}
+  ears:
+    title: Mounting ears; the body passes through an opening in the bracket
+    at: [-10.35, 0, -15]
+    z: [0, 0, -1]
+    x: [1, 0, 0]
+    holes: {screw: M4, at: [[24.75, 5], [24.75, -5], [-24.75, 5], [-24.75, -5]], kind: through, max_depth: 2.5}
+sim: {stall_torque_nm: 0.92, no_load_rpm: 58.8}
+electrical: {voltage_v: 4.8, stall_current_a: 2.5, bus: pwm}
+notes: No position or current feedback. Many clones exist and torque and speed vary a lot, so measure your own before relying on it. Stall current is the value at 6 V.
+sources:
+  - {what: "Outline, torque (9.4 kg·cm, 4.8 V), speed (0.17 s/60°, 4.8 V)", ref: "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2017/kmv48_rp625/kmv48_rp625/kmv48_rp625/MG996RTowerPro.pdf"}

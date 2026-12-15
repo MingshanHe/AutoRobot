@@ -1,0 +1,44 @@
+id: robotis/xc330-m288-t
+title: DYNAMIXEL XC330-M288-T
+kind: hardware
+category: servo
+color: "#33373d"
+# Geometry is a placeholder shape: overall size 20 x 34 x 26 mm is from the official spec; output shaft position, horn diameter and hole positions are estimates.
+# With the official drawing (XC330.pdf / XC330.stp in the e-Manual), fix the numbers marked "estimate" below, then set dims_source to official.
+# Frame: origin at the shaft centre on the outer face of the horn, z along the output shaft outwards, y towards the short side of the body.
+dims_source: estimate
+verified: false
+mass_g: 23
+features:
+  - {id: body, shape: box, size: [20, 34, 23], at: [0, -7, -26]}        # shaft 10 mm from the top edge: estimate
+  - {id: horn, shape: cylinder, d: 16, h: 3, at: [0, 0, -3]}            # horn diameter, thickness: estimate
+interfaces:
+  output:
+    title: Output horn
+    at: [0, 0, 0]
+    z: [0, 0, 1]
+    x: [1, 0, 0]
+    rotates: true
+    holes: {screw: M2, at: [[6, 0], [0, 6], [-6, 0], [0, -6]], kind: tapped, max_depth: 3, center_relief_d: 5}   # PCD 12: estimate
+  back:
+    title: Back of the body
+    at: [0, -7, -26]
+    z: [0, 0, -1]
+    x: [1, 0, 0]
+    holes: {screw: M2, at: [[7, 14], [-7, 14], [7, -14], [-7, -14]], kind: tapped, max_depth: 4}                  # 14 x 28 hole spacing: estimate
+sim:
+  stall_torque_nm: 0.93          # 5 V, official spec
+  no_load_rpm: 81                # 5 V, official spec
+  continuous_ratio: 0.2          # 1/5 of stall torque rule
+  kp_nm_per_rad: 18              # not calibrated
+  armature: 0.001                # not calibrated
+  frictionloss_nm: 0.02          # not calibrated
+  calibrated: false
+electrical:
+  voltage_v: 5
+  stall_current_a: 1.8
+  torque_const_nm_per_a: 0.517
+  bus: ttl
+sources:
+  - {what: "Mass, outline, torque, speed, current", ref: "https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/"}
+notes: Horn holes and back holes have not been checked against the official drawing; check them before printing.

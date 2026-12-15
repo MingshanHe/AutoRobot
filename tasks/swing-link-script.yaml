@@ -1,0 +1,19 @@
+id: swing-link-script
+order: 1.5
+title: Swing link from scripts
+summary: The same swing link, but each printed part is a short script run in Fusion or the built-in kernel.
+tests: Parts made by scripts
+status: ready
+prompt: |
+  A link on the desk that one servo swings from side to side in a vertical plane.
+  The base lies flat on the desk and the output shaft is horizontal.
+  The end of the link is 120 mm from the shaft and carries 100 g.
+  It swings through at least 120° and back in 6 seconds or less.
+contract: {ground: base.ground, tip: link.tip}
+goals:
+  - {kind: servos, min: 1, max: 1}
+  - {kind: payload, frame: tip, mass_g: 100}
+  - {kind: radius, frame: tip, mm: 120, tol: 0.5}
+  - {kind: joint_range, min_deg: 120}
+  - {kind: axis_horizontal, tol_deg: 2}
+  - {kind: duration, max_s: 6}

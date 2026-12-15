@@ -1,0 +1,9 @@
+id: until-passes
+version: 1.0.0
+api: 1
+place: loop
+title: Until it passes
+summary: Goes on until every check passes or a limit is reached.
+order: 10
+settings:
+  reminders: {type: number, title: Reminders when the model stops early, default: 2}

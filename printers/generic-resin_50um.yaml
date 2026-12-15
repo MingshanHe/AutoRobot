@@ -1,0 +1,20 @@
+title: Generic resin printer · 50 µm
+process_kind: resin
+machine:
+  line_width_mm: 0.05             # pixel size
+  layer_height_mm: 0.05
+  build_volume_mm: [140, 80, 180]
+  max_overhang_deg: 45
+process:
+  walls: 1
+  infill: 1.0                     # printed solid
+  min_wall_mm: 0.8
+  seconds_per_layer: 8            # exposure plus peel, a rough figure
+material:
+  name: Standard resin
+  density_g_cm3: 1.15
+tolerance:                        # estimates. After measuring them on your printer, set measured to true
+  measured: false
+  slide_per_side_mm: 0.15
+  press_interference_mm: 0.03
+  hole_shrink_mm: 0.1

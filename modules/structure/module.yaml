@@ -1,0 +1,8 @@
+id: structure
+version: 1.0.0
+api: 1
+place: checks
+title: Structure
+summary: Names and motion are valid, and every part is one solid.
+needs: [assembly-geometry]
+order: 10

@@ -1,0 +1,8 @@
+id: parametric
+version: 1.0.0
+api: 1
+place: design
+title: Parametric design
+summary: Parts, joints and motion as named numbers. The model edits them with tools.
+provides: [design-format, assembly-geometry]
+order: 10

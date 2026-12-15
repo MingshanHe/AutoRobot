@@ -1,0 +1,9 @@
+id: printability
+version: 1.0.0
+api: 1
+place: checks
+title: Printability
+summary: Walls, size and gaps suit your printer.
+needs: [assembly-geometry]
+caveat: Time and material are estimates from the volume. Nothing is sliced.
+order: 30

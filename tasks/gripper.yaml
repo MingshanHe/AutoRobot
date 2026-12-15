@@ -1,0 +1,16 @@
+id: gripper
+order: 3
+title: Four-bar gripper
+summary: One servo closes a finger through a four-bar linkage.
+tests: Closed loops, grip force
+status: ready
+prompt: |
+  A gripper with one servo for small tomatoes of 25 to 40 mm. A four-bar linkage drives the moving finger; the other finger is fixed to the base.
+  A crank on the servo horn moves the finger through a coupler, and the finger turns on a hinge on the base.
+  It closes to 10 mm or less, opens to 45 mm or more, and holds a 30 mm tomato with 2 to 12 N without crushing it. Opening and closing takes 4 seconds or less.
+  The base lies flat on the desk. Passive hinges are printed shafts and holes with a sliding fit.
+contract: {ground: base.ground, tip: finger.tip, jaw: base.jaw}
+goals:
+  - {kind: servos, min: 1, max: 1}
+  - {kind: gap, closed_mm: 10, open_mm: 45, object_mm: 30, force_n: [2, 12]}
+  - {kind: duration, max_s: 4}

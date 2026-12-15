@@ -1,0 +1,41 @@
+# Major diameter and pitch are ISO standard values, clearance holes use the ISO 273 medium fit, head diameter follows ISO 4762 socket head cap screws.
+# tap_plastic_d(pilot hole for self-tapping in plastic) and insert_hole_d(heat-set insert hole) are common rules of thumb; confirm them with a tolerance test piece.
+id: fastener/m2
+title: M2 socket head cap screw
+kind: standard
+category: screw
+dims_source: official
+spec: {size: M2, major_d: 2.0, clear_d: 2.4, tap_plastic_d: 1.7, insert_hole_d: 3.2, head_d: 3.8, pitch: 0.4}
+notes: Pilot hole for self-tapping in plastic and heat-set insert hole are rules of thumb.
+---
+id: fastener/m2.5
+title: M2.5 socket head cap screw
+kind: standard
+category: screw
+dims_source: official
+spec: {size: M2.5, major_d: 2.5, clear_d: 2.9, tap_plastic_d: 2.15, insert_hole_d: 3.6, head_d: 4.5, pitch: 0.45}
+notes: Pilot hole for self-tapping in plastic and heat-set insert hole are rules of thumb.
+---
+id: fastener/m3
+title: M3 socket head cap screw
+kind: standard
+category: screw
+dims_source: official
+spec: {size: M3, major_d: 3.0, clear_d: 3.4, tap_plastic_d: 2.6, insert_hole_d: 4.0, head_d: 5.5, pitch: 0.5}
+notes: Pilot hole for self-tapping in plastic and heat-set insert hole are rules of thumb.
+---
+id: fastener/m4
+title: M4 socket head cap screw
+kind: standard
+category: screw
+dims_source: official
+spec: {size: M4, major_d: 4.0, clear_d: 4.5, tap_plastic_d: 3.5, insert_hole_d: 5.6, head_d: 7.0, pitch: 0.7}
+notes: Pilot hole for self-tapping in plastic and heat-set insert hole are rules of thumb.
+---
+id: fastener/m5
+title: M5 socket head cap screw
+kind: standard
+category: screw
+dims_source: official
+spec: {size: M5, major_d: 5.0, clear_d: 5.5, tap_plastic_d: 4.4, insert_hole_d: 6.4, head_d: 8.5, pitch: 0.8}
+notes: Pilot hole for self-tapping in plastic and heat-set insert hole are rules of thumb.

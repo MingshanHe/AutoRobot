@@ -1,0 +1,18 @@
+id: samsung/inr18650-25r
+title: Samsung INR18650-25R cell
+kind: hardware
+category: power
+color: "#3f8f6f"
+mass_g: 45
+# Size, capacity and voltage are published values. The weight is an estimate.
+dims_source: official
+features:
+  - {id: cell, shape: cylinder, d: 18.33, h: 64.85}
+interfaces:
+  plus: {title: Positive end, at: [0, 0, 64.85], z: [0, 0, 1], x: [1, 0, 0]}
+  minus: {title: Negative end, at: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0]}
+electrical: {voltage_v: 3.6, capacity_mah: 2500, peak_current_a: 20}
+notes: One bare cell without a protection circuit. Use a holder, a fuse and a charger made for lithium-ion cells. Two in series give 7.2 V. Diameter ± 0.07 mm, height ± 0.15 mm. The weight is an estimate.
+sources:
+  - {what: "Diameter and height", ref: "https://www.datasheetcafe.com/inr18650-25r-datasheet-lithium-battery/"}
+  - {what: "Nominal capacity and voltage", ref: "https://lygte-info.dk/review/batteries2012/Samsung%20INR18650-25R%202500mAh%20(Cyan)%20UK.html"}

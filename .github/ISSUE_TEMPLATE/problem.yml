@@ -1,0 +1,11 @@
+name: A problem
+description: Something does not work or a result looks wrong
+body:
+  - type: textarea
+    attributes: {label: "What happened?", description: "What did you do, what did you expect, and what happened instead?"}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Version, description: "Settings > About", placeholder: "1.0.0"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Report or log, description: "Settings > About > Save a report makes a file. It contains the log, but no keys and no designs. Look through it before you attach it. Never paste an API key here."}

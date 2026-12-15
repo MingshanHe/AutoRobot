@@ -1,0 +1,19 @@
+title: Generic FDM · 0.6 mm · PLA
+machine:
+  nozzle_mm: 0.6
+  line_width_mm: 0.65
+  layer_height_mm: 0.3
+  build_volume_mm: [220, 220, 250]
+  max_overhang_deg: 45
+process:
+  walls: 2
+  infill: 0.25
+  effective_flow_mm3_s: 10
+material:
+  name: PLA
+  density_g_cm3: 1.24
+tolerance:                      # estimates. After measuring them on your printer, set measured to true
+  measured: false
+  slide_per_side_mm: 0.35
+  press_interference_mm: 0.15
+  hole_shrink_mm: 0.4

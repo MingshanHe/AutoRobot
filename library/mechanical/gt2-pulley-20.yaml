@@ -1,0 +1,19 @@
+id: drive/gt2-pulley-20
+title: GT2 pulley, 20 teeth, 5 mm bore
+kind: mechanical
+category: drive
+color: "#a9adb3"
+mass_g: 5
+# Outer diameter and height are from the shop page. The teeth are not drawn and the weight is an estimate.
+dims_source: estimate
+features:
+  - {id: pulley, shape: cylinder, d: 15, h: 14}
+  - {id: bore, shape: hole, d: 5, depth: 14, at: [0, 0, 14]}
+interfaces:
+  face_a: {title: End face A, at: [0, 0, 14], z: [0, 0, 1], x: [1, 0, 0]}
+  face_b: {title: End face B, at: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0]}
+spec: {teeth: 20, pitch_mm: 2, bore_d: 5, belt_width_mm: 6}
+notes: For a 6 mm wide GT2 belt. The pitch circle is 12.73 mm (20 x 2 mm / pi). Other makers sell the same pulley with 16 mm outer diameter and 16 mm height, so measure yours. Two set screws hold it on the shaft.
+sources:
+  - {what: "Outer diameter 15 mm, height 14 mm", ref: "https://openbuildspartstore.com/gt2-2m-timing-pulley-20-tooth/"}
+  - {what: "Pitch, teeth, bore and belt width", ref: "https://www.adafruit.com/product/1251"}

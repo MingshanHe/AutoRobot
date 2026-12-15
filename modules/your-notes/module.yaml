@@ -1,0 +1,9 @@
+id: your-notes
+version: 1.0.0
+api: 1
+place: context
+title: Your notes
+summary: Anything the model should always know.
+order: 40
+settings:
+  text: {type: long, title: Notes, default: "", help: "Sent at the start of every run. For example: I have no heat-set inserts"}

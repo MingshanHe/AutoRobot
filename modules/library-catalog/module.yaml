@@ -1,0 +1,10 @@
+id: library-catalog
+version: 1.0.0
+api: 1
+place: context
+title: Library
+summary: The parts it can use, and tools to look them up.
+needs: [design-format]
+order: 30
+settings:
+  entries_per_kind: {type: number, title: Entries listed per kind, default: 30, help: The model can search for the rest}

@@ -1,0 +1,21 @@
+id: sensor/hc-sr04
+title: HC-SR04 ultrasonic distance sensor
+kind: hardware
+category: sensor
+color: "#2f5d8a"
+mass_g: 9
+# The outer size is from the manual. Board thickness, size and place of the two transducers and the weight are estimates.
+# Frame: origin in the middle of the back of the board, z towards the target.
+dims_source: estimate
+features:
+  - {id: pcb, shape: plate, size: [45, 20, 1.6], r: 0.5, at: [0, 0, 0]}
+  - {id: sender, shape: cylinder, d: 16, h: 13.4, at: [-13, 0, 1.6]}
+  - {id: receiver, shape: cylinder, d: 16, h: 13.4, at: [13, 0, 1.6]}
+interfaces:
+  back: {title: Back of the board, at: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0]}
+  front: {title: Front of the transducers, at: [0, 0, 15], z: [0, 0, 1], x: [1, 0, 0]}
+electrical: {voltage_v: 5, current_a: 0.015, bus: trigger and echo pulse}
+spec: {range: "20 to 4000 mm", accuracy: "3 mm", angle_deg: 15}
+notes: The echo pin gives 5 V, so a 3.3 V board needs a voltage divider. Soft or slanted surfaces send back little sound. The screw holes differ between makers and are not drawn.
+sources:
+  - {what: "Outer size 45 x 20 x 15 mm, range, accuracy, angle, voltage and current", ref: "HC-SR04 user manual, https://www-users.cs.york.ac.uk/~mjf/roach/Datasheets/HCSR04_Manual.pdf"}

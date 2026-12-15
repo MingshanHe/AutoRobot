@@ -1,0 +1,16 @@
+id: walking-leg
+order: 4
+title: Walking leg
+summary: One crank makes a foot walk, in the style of Klann or Jansen.
+tests: Several closed loops, foot path
+status: draft
+caveat: The checks work, but nobody has solved it yet, so we do not know how hard it is.
+prompt: |
+  One leg of a walking machine, driven by a servo that turns a crank all the way around. A Klann or a Jansen linkage both work. The frame is fixed.
+  The foot moves in the xz plane with a stride of at least 40 mm and lifts at least 12 mm. On the ground it stays level within 3 mm for more than half of the stride.
+  One turn takes 4 seconds or less.
+contract: {ground: base.ground, tip: foot.tip}
+goals:
+  - {kind: servos, min: 1, max: 2}
+  - {kind: foot_path, frame: tip, stride_mm: 40, lift_mm: 12, flat_mm: 3}
+  - {kind: duration, max_s: 4}

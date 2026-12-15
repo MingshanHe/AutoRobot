@@ -1,0 +1,8 @@
+id: small-robot
+order: 5
+title: Small robot
+summary: A whole four-legged robot. Not available yet.
+tests: Everything together, control
+status: planned
+caveat: This needs a moving base, contact with the ground and a controller. The checks for that do not exist yet.
+prompt: A small four-legged robot that walks.

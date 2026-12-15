@@ -1,0 +1,73 @@
+# Print templates: once copied into a design they are ordinary self-drawn parts, and hole diameters follow the printer rules.
+id: link/two-hole
+title: Two-hole link
+kind: mechanical
+category: link
+dims_source: measured
+template:
+  params: {length: 60, width: 14, thickness: 4, pin_d: 5}
+  part:
+    title: Two-hole link
+    features:
+      - {id: bar, shape: bar, length: length, width: width, thickness: thickness}
+      - {id: bore_a, shape: hole, frame: a, d: pin_d, depth: thickness, fit: slide}
+      - {id: bore_b, shape: hole, frame: b, d: pin_d, depth: thickness, fit: slide}
+    interfaces:
+      a: {at: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0]}
+      b: {at: [length, 0, 0], z: [0, 0, -1], x: [1, 0, 0]}
+notes: Both ends are clearance holes that can rotate; pin_d is the nominal shaft diameter.
+---
+id: bracket/l
+title: L bracket
+kind: mechanical
+category: bracket
+dims_source: measured
+template:
+  params: {width: 30, height: 30, depth: 25, t: 4, hole_gap: 16}
+  part:
+    title: L bracket
+    features:
+      - {id: foot, shape: box, size: [width, depth, t], at: [0, depth/2, 0]}
+      - {id: wall, shape: box, size: [width, t, height], at: [0, t/2, 0]}
+      - {id: foot_hole_1, shape: hole, at: [-hole_gap/2, depth*0.6, t], depth: t, fit: screw_clear, screw: M3}
+      - {id: foot_hole_2, shape: hole, at: [hole_gap/2, depth*0.6, t], depth: t, fit: screw_clear, screw: M3}
+      - {id: wall_hole_1, shape: hole, at: [-hole_gap/2, 0, height*0.65], z: [0, -1, 0], depth: t, fit: screw_clear, screw: M3}
+      - {id: wall_hole_2, shape: hole, at: [hole_gap/2, 0, height*0.65], z: [0, -1, 0], depth: t, fit: screw_clear, screw: M3}
+    interfaces:
+      bottom: {at: [0, depth/2, 0], z: [0, 0, -1], x: [1, 0, 0]}
+      face: {at: [0, 0, height/2], z: [0, -1, 0], x: [1, 0, 0]}
+---
+id: spacer/standoff
+title: M3 standoff
+kind: mechanical
+category: spacer
+dims_source: measured
+template:
+  params: {d: 8, h: 10}
+  part:
+    title: M3 standoff
+    features:
+      - {id: post, shape: cylinder, d: d, h: h}
+      - {id: bore, shape: hole, at: [0, 0, h], depth: h, fit: screw_clear, screw: M3}
+    interfaces:
+      top: {at: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0]}
+      bottom: {at: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0]}
+---
+id: base/plate
+title: Four-hole base plate
+kind: mechanical
+category: base
+dims_source: measured
+template:
+  params: {w: 80, l: 60, t: 4, inset: 7}
+  part:
+    title: Four-hole base plate
+    features:
+      - {id: plate, shape: plate, size: [w, l, t], r: 5}
+      - {id: hole_1, shape: hole, at: [w/2 - inset, l/2 - inset, t], depth: t, fit: screw_clear, screw: M3}
+      - {id: hole_2, shape: hole, at: [inset - w/2, l/2 - inset, t], depth: t, fit: screw_clear, screw: M3}
+      - {id: hole_3, shape: hole, at: [inset - w/2, inset - l/2, t], depth: t, fit: screw_clear, screw: M3}
+      - {id: hole_4, shape: hole, at: [w/2 - inset, inset - l/2, t], depth: t, fit: screw_clear, screw: M3}
+    interfaces:
+      ground: {at: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0]}
+      top: {at: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0]}

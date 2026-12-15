@@ -1,0 +1,13 @@
+id: script-design
+version: 1.0.0
+api: 1
+place: design
+title: Script design
+summary: The model writes a short modelling script for a part. It runs in Autodesk Fusion or in the built-in kernel.
+needs: [design-format]
+caveat: The built-in kernel is tested. In the real Fusion only simple parts have been run so far. Parts are temporary bodies and do not show in the Fusion window.
+order: 15
+settings:
+  parts: {type: choice, title: Printed parts, default: scripts, options: [scripts, features], help: "scripts makes every printed part from a script. features uses scripts only for shapes that features cannot give"}
+  tool: {type: choice, title: Design tool, default: auto, options: [auto, fusion, kernel], help: "auto uses Fusion when it is open with its MCP server, otherwise the built-in kernel"}
+  port: {type: number, title: Fusion port, default: 0, help: 0 finds it automatically between 27175 and 27186}

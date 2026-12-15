@@ -1,0 +1,9 @@
+id: cost-limit
+version: 1.0.0
+api: 1
+place: loop
+title: Cost limit
+summary: Stops and asks before a run costs more than you allowed.
+order: 30
+settings:
+  usd_per_run: {type: number, title: Most for one run, default: 3, unit: "$", help: Used for new projects. You can change it for each project}

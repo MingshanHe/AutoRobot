@@ -1,0 +1,8 @@
+id: ask-each-version
+version: 1.0.0
+api: 1
+place: loop
+title: Ask after each version
+summary: Stops after every version and lets you decide.
+enabled: false
+order: 20

@@ -1,0 +1,8 @@
+id: print-rules
+version: 1.0.0
+api: 1
+place: context
+title: Print rules
+summary: Walls, gaps and build size of your printer.
+needs: [design-format]
+order: 20

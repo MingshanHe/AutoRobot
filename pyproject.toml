@@ -1,0 +1,25 @@
+[project]
+name = "autorobot"
+version = "1.0.0"
+description = "Language models design small robots you can 3D print, and a separate evaluator checks them"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{name = "Mingshan He"}]
+requires-python = ">=3.12"
+dependencies = [
+  "aiohttp>=3.10", "pydantic>=2.8", "pyyaml>=6", "jsonschema>=4.20", "numpy>=2", "scipy>=1.13",
+  "manifold3d>=3.3", "mujoco==3.13.0",          # the same version as the simulation in app/renderer/vendor/mujoco
+  "anthropic>=2.20", "openai>=3.68", "google-genai>=3.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=1", "pytest-aiohttp>=1"]
+
+[project.urls]
+Repository = "https://github.com/MingshanHe/AutoRobot"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

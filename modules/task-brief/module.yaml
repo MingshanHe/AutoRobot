@@ -1,0 +1,7 @@
+id: task-brief
+version: 1.0.0
+api: 1
+place: context
+title: Task brief
+summary: Your description, the goals and the limits.
+order: 10

@@ -1,0 +1,34 @@
+id: robotis/xl330-m288-t
+title: DYNAMIXEL XL330-M288-T
+kind: hardware
+category: servo
+color: "#4a4e55"
+dims_source: estimate
+verified: false
+mass_g: 18
+features:
+  - {id: body, shape: box, size: [20, 34, 23], at: [0, -7, -26]}
+  - {id: horn, shape: cylinder, d: 16, h: 3, at: [0, 0, -3]}
+interfaces:
+  output:
+    title: Output horn
+    rotates: true
+    holes: {screw: M2, at: [[6, 0], [0, 6], [-6, 0], [0, -6]], kind: tapped, max_depth: 3, center_relief_d: 5}
+  back:
+    title: Back of the body
+    at: [0, -7, -26]
+    z: [0, 0, -1]
+    x: [1, 0, 0]
+    holes: {screw: M2, at: [[7, 14], [-7, 14], [7, -14], [-7, -14]], kind: tapped, max_depth: 4}
+sim:
+  stall_torque_nm: 0.52
+  no_load_rpm: 103
+  continuous_ratio: 0.2
+  kp_nm_per_rad: 10
+  armature: 0.001
+  frictionloss_nm: 0.02
+  calibrated: false
+electrical: {voltage_v: 5, stall_current_a: 1.47, bus: ttl}
+sources:
+  - {what: "Stall torque 0.52 N·m", ref: "AutoRobot plan v2, figure 3"}
+notes: Mass, speed and geometry have not been checked item by item.
