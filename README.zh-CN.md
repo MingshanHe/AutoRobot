@@ -14,7 +14,20 @@ AutoRobot 让 AI 模型设计能 3D 打印的小型机器人。你用文字描�
 
 ## 开始使用
 
-没有安装包，AutoRobot 直接从这个文件夹运行。需要 Windows、[Python 3.12](https://www.python.org) 和 22 或更新版本的 [Node.js](https://nodejs.org)。
+### 用安装包
+
+[Releases](https://github.com/MingshanHe/AutoRobot/releases) 里有 Windows（x64）的安装程序，以及给 Apple 芯片、macOS 14 或更新版本的 Mac 用的磁盘映像。两者都自带 Python，不用再装别的。它们都没有用证书签名，所以第一次启动时系统会提醒：
+
+- Windows 显示“Windows 已保护你的电脑”。点**更多信息**，再点**仍要运行**。
+- Mac 上把 AutoRobot 拖进“应用程序”再打开，macOS 会拒绝。然后打开**系统设置 > 隐私与安全性**，往下找到并点**仍要打开**。
+
+Windows 上可以在**设置 > 关于**里更新。Mac 上下载新的磁盘映像，覆盖旧的。
+
+### 从源码运行
+
+需要 Windows 或 macOS、[Python 3.12](https://www.python.org) 和 22 或更新版本的 [Node.js](https://nodejs.org)。
+
+Windows：
 
 ```powershell
 git clone https://github.com/MingshanHe/AutoRobot
@@ -23,9 +36,18 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 .\AutoRobot.cmd
 ```
 
-`scripts\setup.ps1` 会在用户文件夹的 `.venvs\autorobot` 里建一个 Python 环境，并装好窗口要用的 Electron。拉取新版本后再运行一次即可。
+Mac：
 
-不开窗口也能用，在浏览器或命令行里都行：
+```bash
+git clone https://github.com/MingshanHe/AutoRobot
+cd AutoRobot
+bash scripts/setup.sh
+open AutoRobot.command
+```
+
+安装脚本会在用户文件夹的 `.venvs/autorobot` 里建一个 Python 环境，并装好窗口要用的 Electron。拉取新版本后再运行一次即可。Mac 上没有 Python 3.12 时，如果装了 [uv](https://docs.astral.sh/uv/)，脚本会用它取一个。
+
+不开窗口也能用，在浏览器或命令行里都行。Mac 上的 Python 是 `~/.venvs/autorobot/bin/python`。
 
 ```powershell
 $py = "$HOME\.venvs\autorobot\Scripts\python.exe"
@@ -69,6 +91,8 @@ $py = "$HOME\.venvs\autorobot\Scripts\python.exe"
 - 真实的打印。打印机配置里的公差是经验值，要等你量过自己的打印机才准。
 - 和真实的 GitHub 同步。只对着模拟的 GitHub 测过。
 - Windows 10。目前只在 Windows 11 上用过。
+- 安装包。Mac 的磁盘映像在一台 Mac 上构建过，里面的 App 能启动，也跑完了脚本示例；但没有像普通用户那样下载后安装。Windows 的安装程序由 GitHub 构建，打包好的 App 在那里启动过一次；还没有人安装过，App 内更新也没有试过。
+- macOS 只试过启动。在 Apple 芯片的 macOS 26 上测试全部通过，窗口能打开。真实模型的运行、Fusion 和切片软件还没有在 Mac 上试过。
 
 另外要知道：
 
@@ -82,7 +106,7 @@ $py = "$HOME\.venvs\autorobot\Scripts\python.exe"
 
 Claude、OpenAI 和 Gemini 已经内置。其他服务走 OpenAI 兼容的地址，本机模型通过 Ollama 或 vLLM 使用。在**设置 > AI 模型**里填密钥，再点**测试**，就能看到它可以用哪些模型。
 
-密钥存在 Windows 凭据管理器里，不同步，不写进日志，保存后也不再显示。`ANTHROPIC_API_KEY` 这类环境变量同样有效。
+密钥存在 Windows 凭据管理器里，Mac 上存在登录钥匙串里，不同步，不写进日志，保存后也不再显示。`ANTHROPIC_API_KEY` 这类环境变量同样有效。
 
 运行产生的费用由你付给模型服务商。可以设费用、版本数、轮数和时间的上限。没有价格的模型显示“费用未知”，只按 token 数限制。
 
@@ -116,7 +140,7 @@ Claude、OpenAI 和 Gemini 已经内置。其他服务走 OpenAI 兼容的地址
 | `app/` | 窗口（Electron）和页面 |
 | `modules/` | 内置模块 |
 | `library/`、`printers/`、`tasks/` | 零件、打印机配置和示例 |
-| `scripts/` | 环境安装脚本，以及改源码时用的小工具 |
+| `scripts/` | 环境安装脚本、安装包的构建脚本，以及改源码时用的小工具 |
 
 讲框架的报告见 [docs/report.html](docs/report.html)（英文，例子是视频），下载后用浏览器打开。想参与修改，先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

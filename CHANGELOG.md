@@ -2,6 +2,11 @@
 
 Newest version first.
 
+## Not released yet
+
+- AutoRobot also runs from the source on a Mac: `bash scripts/setup.sh`, then `AutoRobot.command`. The window has no title bar there, shortcuts use the command key, keys are stored in the login keychain, and slicers are found in the Applications folders. Only the start was tried on a Mac so far.
+- Installers: a setup program for Windows and a disk image for Macs with Apple silicon. They carry their own Python. GitHub builds them for every tag (`.github/workflows/release.yml`), and `python scripts/package.py` builds one on your computer. They are not signed with a certificate, so Windows and macOS warn at the first start. On Windows AutoRobot can update itself; on a Mac it cannot. Nobody has installed the setup program for Windows yet.
+
 ## 1.0.0
 
 AutoRobot runs from the source on Windows: `scripts\setup.ps1`, then `AutoRobot.cmd`. There is no installer.

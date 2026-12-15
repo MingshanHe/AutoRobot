@@ -72,6 +72,9 @@ function fresh(n) {
 }
 
 /* ---------- small helpers ---------- */
+// A Mac has the command key where other keyboards have Ctrl. app.js listens to both, this is only what the page shows.
+export const MAC = globalThis.desktop ? globalThis.desktop.platform === 'darwin' : /^Mac/.test(navigator.platform);
+export const keys = (s) => (MAC ? s.replace('Ctrl Enter', '\u2318\u21a9').replace('Ctrl ', '\u2318') : s);
 export const fmt = (x, d = 1) => (x == null || !Number.isFinite(+x) ? '' : String(+(+x).toFixed(d)));
 export const usd = (x) => (x == null ? '' : `$${x >= 100 ? x.toFixed(0) : x.toFixed(2)}`);
 export const clamp = (x, a, b) => Math.min(b, Math.max(a, x));

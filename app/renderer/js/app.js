@@ -18,6 +18,7 @@ import { side } from './views/side.js';
 import { tellPanels } from './views/panel.js';
 
 const desktop = window.desktop;
+document.documentElement.classList.toggle('mac', desktop?.platform === 'darwin');       // the window of macOS has no title bar
 
 /* ---------- drawing ---------- */
 const PAGES = { new: pgNew, lib: pgLib, har: pgHar, set: pgSet }, STEPS = { design: pgDesign, make: pgMake, hist: pgHist };
@@ -50,6 +51,7 @@ onDraw(draw);
 function size() {
   const big = (setting('text_size') || 100) / 100, z = Math.min(big, innerWidth / 1240);
   document.body.style.zoom = z;
+  document.documentElement.style.setProperty('--z', z);       // the window buttons of macOS do not shrink with the page, see .mac in app.css
   document.documentElement.style.setProperty('--h', `${innerHeight / z}px`);
   drawCharts();
   fig.kick();
@@ -102,7 +104,7 @@ function trap(e) {
   if (e.shiftKey && a === l[0]) { e.preventDefault(); l.at(-1).focus(); } else if (!e.shiftKey && a === l.at(-1)) { e.preventDefault(); l[0].focus(); }
 }
 
-/* ---------- Windows notifications ---------- */
+/* ---------- notifications of the system ---------- */
 const told = new Map();
 function notify(r) {
   const was = told.get(r.id), title = S.app?.projects.find((p) => p.id === r.project)?.title;

@@ -1,0 +1,40 @@
+# How the installers are made. scripts/package.py runs electron-builder with this file in a work folder,
+# where ../core (the Python program and the page) and ../python (its own Python) are prepared.
+appId: io.github.mingshanhe.autorobot
+copyright: Copyright 2026 Mingshan He
+electronDist: node_modules/electron/dist        # the Electron that npm installed and checked, not a second download
+directories:
+  output: ../dist
+files:
+  - main.js
+  - preload.js
+  - package.json
+  - build/icon.svg                              # the start page shows it
+extraResources:                                 # main.js looks for both in the resources folder
+  - from: ../core
+    to: core
+  - from: ../python
+    to: python
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  # Only tells the installed app where to look for a newer version. Nothing is uploaded from here.
+  publish:
+    - provider: github
+      owner: MingshanHe
+      repo: AutoRobot
+nsis:
+  artifactName: AutoRobot-${version}-windows-setup.${ext}
+
+# Nothing is signed with a certificate. On a Mac that also means no updates from inside the app: macOS only lets a signed app replace itself.
+mac:
+  target:
+    - target: dmg
+  category: public.app-category.graphics-design
+  publish: null                                 # or electron-builder takes the address from package.json, and the app would offer updates it cannot install
+  identity: "-"                               # signed without a certificate. Without any signature macOS calls a downloaded app damaged
+  hardenedRuntime: false                        # it would refuse the libraries of Electron and Python next to such a signature
+dmg:
+  artifactName: AutoRobot-${version}-mac-${arch}.${ext}

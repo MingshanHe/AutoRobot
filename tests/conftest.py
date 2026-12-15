@@ -23,6 +23,7 @@ def sandbox(tmp_path, monkeypatch):
     home.mkdir()
     monkeypatch.setenv("AUTOROBOT_HOME", str(home))
     monkeypatch.setenv("AUTOROBOT_VAULT", "memory")
+    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path / "anthropic"))       # a sign-in made with `ant auth login` on this computer is a key too
     for k in PROVIDER_KEYS:
         monkeypatch.delenv(k, raising=False)
     library.current.cache_clear()
