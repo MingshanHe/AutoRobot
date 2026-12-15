@@ -91,7 +91,7 @@ A passed check is not proof that the real part works. AutoRobot is tested by its
 - Real prints. The tolerances in the printer profiles are rules of thumb until you measure your printer.
 - Sync with the real GitHub. It is only tested against a stand-in.
 - Windows 10. So far AutoRobot was only used on Windows 11.
-- The installers. The disk image for a Mac was built on one Mac, and the app in it started and played the scripted example. It was not downloaded and installed the way you would. The setup program for Windows and the update from inside the app have not been tried at all.
+- The installers. The disk image for a Mac was built on one Mac, and the app in it started and played the scripted example. It was not downloaded and installed the way you would. The setup program for Windows was built by GitHub, where the packaged app started once. Nobody has installed it yet, and the update from inside the app has not been tried.
 - macOS beyond a first start. On macOS 26 with Apple silicon the tests pass and the window opens. A run with a real model, Fusion and a slicer have not been tried on a Mac.
 
 Also good to know:

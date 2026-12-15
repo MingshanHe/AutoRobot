@@ -149,8 +149,15 @@ def build(work: Path, app: Path) -> Path:
     shutil.rmtree(dist, ignore_errors=True)
     # This script never uploads anything, so electron-builder gets no token of GitHub
     env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
+    # In a pull request electron-builder signs nothing, to keep a certificate away from code of strangers.
+    # The signature of the Mac app is made without a certificate, and without it macOS calls the downloaded app damaged.
+    env["CSC_FOR_PULL_REQUEST"] = "true"
     print("Building the installer", flush=True)
     run(shutil.which("node"), "node_modules/electron-builder/cli.js", "--publish", "never", cwd=app, env=env)
+    if MAC:
+        for found in dist.glob("mac*/AutoRobot.app"):
+            if run("codesign", "--verify", "--deep", "--strict", found, check=False):
+                sys.exit("The signature of the Mac app is not complete. macOS would call the downloaded app damaged.")
     return dist
 
 

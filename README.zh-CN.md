@@ -91,7 +91,7 @@ $py = "$HOME\.venvs\autorobot\Scripts\python.exe"
 - 真实的打印。打印机配置里的公差是经验值，要等你量过自己的打印机才准。
 - 和真实的 GitHub 同步。只对着模拟的 GitHub 测过。
 - Windows 10。目前只在 Windows 11 上用过。
-- 安装包。Mac 的磁盘映像在一台 Mac 上构建过，里面的 App 能启动，也跑完了脚本示例；但没有像普通用户那样下载后安装。Windows 的安装程序和 App 内更新完全没有试过。
+- 安装包。Mac 的磁盘映像在一台 Mac 上构建过，里面的 App 能启动，也跑完了脚本示例；但没有像普通用户那样下载后安装。Windows 的安装程序由 GitHub 构建，打包好的 App 在那里启动过一次；还没有人安装过，App 内更新也没有试过。
 - macOS 只试过启动。在 Apple 芯片的 macOS 26 上测试全部通过，窗口能打开。真实模型的运行、Fusion 和切片软件还没有在 Mac 上试过。
 
 另外要知道：
