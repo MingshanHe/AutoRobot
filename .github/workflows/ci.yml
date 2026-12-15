@@ -4,6 +4,7 @@ on:
   push:
     branches: ["**"]
   pull_request:
+  workflow_call:          # release.yml runs the tests before it builds the installers
 
 permissions:
   contents: read

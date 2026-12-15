@@ -14,7 +14,18 @@ The model edits a parametric design with tools, or writes a short modelling scri
 
 ## Start
 
-There is no installer. AutoRobot runs from this folder. You need Windows or macOS, [Python 3.12](https://www.python.org) and [Node.js](https://nodejs.org) 22 or later.
+### With an installer
+
+The [releases](https://github.com/MingshanHe/AutoRobot/releases) have a setup program for Windows (x64) and a disk image for Macs with Apple silicon and macOS 14 or later. Both bring their own Python, so you need nothing else. Neither is signed with a certificate, so the system warns you at the first start:
+
+- Windows shows "Windows protected your PC". Choose **More info**, then **Run anyway**.
+- On a Mac, drag AutoRobot into Applications and open it. macOS refuses. Then open **System Settings > Privacy & Security**, scroll down and choose **Open Anyway**.
+
+On Windows AutoRobot can update itself under **Settings > About**. On a Mac you put a newer disk image over the old one.
+
+### From the source
+
+You need Windows or macOS, [Python 3.12](https://www.python.org) and [Node.js](https://nodejs.org) 22 or later.
 
 On Windows:
 
@@ -80,6 +91,7 @@ A passed check is not proof that the real part works. AutoRobot is tested by its
 - Real prints. The tolerances in the printer profiles are rules of thumb until you measure your printer.
 - Sync with the real GitHub. It is only tested against a stand-in.
 - Windows 10. So far AutoRobot was only used on Windows 11.
+- The installers. The disk image for a Mac was built on one Mac, and the app in it started and played the scripted example. It was not downloaded and installed the way you would. The setup program for Windows and the update from inside the app have not been tried at all.
 - macOS beyond a first start. On macOS 26 with Apple silicon the tests pass and the window opens. A run with a real model, Fusion and a slicer have not been tried on a Mac.
 
 Also good to know:
@@ -154,7 +166,7 @@ Run the tests with `& $py -m pytest -q`.
 | `app/` | The window (Electron) and the page |
 | `modules/` | The built-in modules |
 | `library/`, `printers/`, `tasks/` | Parts, printer profiles and examples |
-| `scripts/` | Setup, and small tools for people who change the source |
+| `scripts/` | Setup, the build of the installers, and small tools for people who change the source |
 
 A report on the framework, with the examples as videos, is in [docs/report.html](docs/report.html). Download it and open it in a browser. See [CONTRIBUTING.md](CONTRIBUTING.md) if you want to change something.
 
