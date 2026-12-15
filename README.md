@@ -14,7 +14,9 @@ The model edits a parametric design with tools, or writes a short modelling scri
 
 ## Start
 
-There is no installer. AutoRobot runs from this folder. You need Windows, [Python 3.12](https://www.python.org) and [Node.js](https://nodejs.org) 22 or later.
+There is no installer. AutoRobot runs from this folder. You need Windows or macOS, [Python 3.12](https://www.python.org) and [Node.js](https://nodejs.org) 22 or later.
+
+On Windows:
 
 ```powershell
 git clone https://github.com/MingshanHe/AutoRobot
@@ -23,9 +25,18 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 .\AutoRobot.cmd
 ```
 
-`scripts\setup.ps1` makes a Python environment in `.venvs\autorobot` in your user folder and installs Electron for the window. Run it again after you pull a newer version.
+On a Mac:
 
-The core also works without the window, in a browser or on the command line:
+```bash
+git clone https://github.com/MingshanHe/AutoRobot
+cd AutoRobot
+bash scripts/setup.sh
+open AutoRobot.command
+```
+
+The setup script makes a Python environment in `.venvs/autorobot` in your user folder and installs Electron for the window. Run it again after you pull a newer version. On a Mac without Python 3.12 it uses [uv](https://docs.astral.sh/uv/) to get one, when uv is installed.
+
+The core also works without the window, in a browser or on the command line. On a Mac the Python is `~/.venvs/autorobot/bin/python`.
 
 ```powershell
 $py = "$HOME\.venvs\autorobot\Scripts\python.exe"
@@ -69,6 +80,7 @@ A passed check is not proof that the real part works. AutoRobot is tested by its
 - Real prints. The tolerances in the printer profiles are rules of thumb until you measure your printer.
 - Sync with the real GitHub. It is only tested against a stand-in.
 - Windows 10. So far AutoRobot was only used on Windows 11.
+- macOS beyond a first start. On macOS 26 with Apple silicon the tests pass and the window opens. A run with a real model, Fusion and a slicer have not been tried on a Mac.
 
 Also good to know:
 
@@ -82,7 +94,7 @@ Also good to know:
 
 Claude, OpenAI and Gemini are built in. Other services work through an OpenAI-compatible address, and local models through Ollama or vLLM. Add your key under **Settings > AI models** and press **Test** to see which models it can use.
 
-Keys are stored in Windows Credential Manager. They are never synced, written to a log or shown again. Environment variables such as `ANTHROPIC_API_KEY` work too.
+Keys are stored in Windows Credential Manager, on a Mac in the login keychain. They are never synced, written to a log or shown again. Environment variables such as `ANTHROPIC_API_KEY` work too.
 
 You pay your provider for what a run uses. You can set limits for money, versions, turns and time. For a model without a price, the app shows "cost unknown" and only the token limit applies.
 

@@ -6,7 +6,7 @@
 
 /* Colours, the same names in light and dark */
 :root{color-scheme:light;--bg:light-dark(#fff,#161617);--ink:light-dark(#212228,#ecebe8);--dim:light-dark(#66676c,#a5a5a8);--line:light-dark(#e2e2e4,#38383b);--soft:light-dark(#f7f7f6,#1e1e20);--red:light-dark(#d9001b,#ff5560);--on:light-dark(#fff,#161617);--base:light-dark(#a3a3a6,#7c7c80);--paper:light-dark(#fff,#2a2a2d);--servo:light-dark(#4a4a50,#8c8c92);--metal:light-dark(#c9c9cb,#b9b9bd);--pick:light-dark(#d4d4d2,#5a5a60);
---serif:"EB Garamond",Georgia,serif;--sans:"PT Sans","Segoe UI",sans-serif;--mono:"PT Mono",Consolas,monospace}
+--serif:"EB Garamond",Georgia,serif;--sans:"PT Sans","Segoe UI",system-ui,sans-serif;--mono:"PT Mono",Consolas,Menlo,monospace}
 :root:lang(zh){--serif:"EB Garamond","Noto Serif SC","Source Han Serif SC","Microsoft YaHei UI","PingFang SC",serif;--sans:"PT Sans","Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif}
 :root:lang(ja){--serif:"EB Garamond","Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;--sans:"PT Sans","Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}
 :root:lang(ko){--serif:"EB Garamond","Noto Serif KR","Malgun Gothic","Apple SD Gothic Neo",serif;--sans:"PT Sans","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
@@ -104,3 +104,11 @@ pre{margin:0;background:var(--soft);padding:12px 14px;font:12.5px/1.6 var(--mono
 .warnbox{border-left:2px solid var(--red);padding:2px 0 2px 12px}
 @media(max-height:760px){.crv{display:none}}
 #main a,#over a{color:inherit;text-decoration-color:var(--base);text-underline-offset:3px}#main a:hover,#over a:hover{text-decoration-color:currentColor}code.mono{overflow-wrap:anywhere}
+
+/* macOS: the window has no title bar. Its three buttons sit at the top of the sidebar, so the sidebar never gets narrower than they are, and a strip along the top edge moves the window.
+   The buttons keep their size when the page is shown smaller, so these lengths are divided by the zoom of the page (--z, set in app.js). */
+.mac #side{padding-top:calc(46px/var(--z,1))}
+.mac #app.slim{grid-template-columns:max(58px,calc(80px/var(--z,1))) minmax(0,1fr)}.mac .slim #side .n,.mac .slim #side .logo{justify-content:center}
+.mac #app::before{content:"";position:fixed;inset:0 0 auto;height:calc(30px/var(--z,1));-webkit-app-region:drag;pointer-events:none}
+.mac .ph{-webkit-app-region:drag}
+.mac :is(button,a,input,select,textarea,canvas,iframe,[data-a],.ph [title],#over,#toast){-webkit-app-region:no-drag}

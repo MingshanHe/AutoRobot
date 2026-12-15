@@ -1,4 +1,4 @@
-// The only bridge between the page and Windows. main.js checks every argument.
+// The only bridge between the page and the computer. main.js checks every argument.
 const { contextBridge, ipcRenderer } = require('electron');
 const call = (name) => (...a) => ipcRenderer.invoke(name, ...a);
 const calls = (names, prefix = '') => Object.fromEntries(names.map((n) => [n, call(prefix + n)]));

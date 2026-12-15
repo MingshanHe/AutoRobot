@@ -1,5 +1,5 @@
 // Settings. Every change is saved at once, so there is no Save button.
-import { $, clone, fmt, html, usd } from '../core.js';
+import { $, clone, fmt, html, keys, usd } from '../core.js';
 import { ago, day, setLanguage, t, tm, tx } from '../i18n.js';
 import { call, chooseFile, download } from '../rpc.js';
 import { S, attempt, busy, during, go, refresh, render, set, setting, takeFile, toast } from '../state.js';
@@ -23,7 +23,7 @@ const BODY = {
   Simulation: simulation,
   GitHub: github,
   Storage: storage,
-  Shortcuts: () => [['Ctrl K', t('Search everything')], ['Ctrl N', t('New project')], ['Ctrl Enter', t('Send or start')], [t('Space'), t('Play the motion')], ['F', t('Reset view')], ['E', t('Take apart')], ['Ctrl Z', t('Undo a change')], ['Esc', t('Close or clear the selection')]].map(([a, b]) => kv(b, a)),
+  Shortcuts: () => [['Ctrl K', t('Search everything')], ['Ctrl N', t('New project')], ['Ctrl Enter', t('Send or start')], [t('Space'), t('Play the motion')], ['F', t('Reset view')], ['E', t('Take apart')], ['Ctrl Z', t('Undo a change')], ['Esc', t('Close or clear the selection')]].map(([a, b]) => kv(b, keys(a))),
   About: about,
 };
 
@@ -164,7 +164,7 @@ on({
   pdel: () => attempt(async () => { await call('printers_delete', { id: setting('printer') }); await refresh(); loadPrinters(); }),
   pset: (v, el, path) => attempt(async () => { const p = clone(P.printers.profiles.find((x) => x.id === setting('printer'))), ks = path.split('/'), last = ks.pop(); let x = p; for (const k of ks) x = x[k]; x[last] = el.type === 'number' ? +v : v; await call('printers_save', { id: p.id, data: p }); await loadPrinters(); refresh(); }),
   slicer: (v) => set('slicer', v),
-  slicerpick: async () => { const r = await D().pickFile({ title: t('Choose your slicer'), extensions: D().platform === 'win32' ? ['exe'] : [] }); if (r) set('slicer', r.path); },
+  slicerpick: async () => { const r = await D().pickFile({ title: t('Choose your slicer'), extensions: { win32: ['exe'], darwin: ['app'] }[D().platform] || [] }); if (r) set('slicer', r.path); },
 
   ghlogin: () => attempt(async () => { S.sync = await call('sync_login'); render(); }),
   ghtoken: () => during('gh', async () => { const el = $('#ghtoken'), v = el.value.trim(); if (!v) { el.focus(); return; } S.sync = await call('sync_token', { token: v }); el.value = ''; P.repos = null; }),

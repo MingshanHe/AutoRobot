@@ -14,7 +14,11 @@ concurrency:
 
 jobs:
   tests:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
       AUTOROBOT_VAULT: memory   # never the credential store of the build machine

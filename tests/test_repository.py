@@ -91,8 +91,8 @@ const app = { isPackaged: false, getPath: () => path.join(home, 'shell'), getVer
 const load = Module._load;
 Module._load = (name, ...a) => (name === 'electron' ? { app, ipcMain: { handle: (n, f) => { handlers[n] = f; } }, shell: { openPath: async () => '', showItemInFolder() {} } } : load(name, ...a));
 const m = new Module(file); m.filename = file; m.paths = [];
-m._compile(fs.readFileSync(file, 'utf8') + '\n;module.exports = { TEXT, T, api, plain, str };', file);
-const { TEXT, T, api, plain, str } = m.exports;
+m._compile(fs.readFileSync(file, 'utf8') + '\n;module.exports = { TEXT, T, api, plain, str, macSlicers };', file);
+const { TEXT, T, api, plain, str, macSlicers } = m.exports;
 const used = [...fs.readFileSync(path.join(path.dirname(file), 'preload.js'), 'utf8').matchAll(/calls\(\[([^\]]+)\](?:, '([^']+)')?\)/g)].flatMap(([, names, pre]) => names.split(',').map((n) => (pre ?? '') + n.trim().replace(/'/g, '')));
 (async () => {
   let refused = false;
@@ -105,6 +105,7 @@ const used = [...fs.readFileSync(path.join(path.dirname(file), 'preload.js'), 'u
     relative: await open('a.txt'), gone: await open(path.join(home, 'no')), number: await open(5),
     program: await api.openWith(process.execPath, path.join(home, 'a.stl')), file: await api.openWith(process.execPath, path.join(home, 'a.txt')),
     plain: plain('<h2>New</h2>\n<ul><li>One &amp; &lt;two&gt;</li><li>Three</li></ul>'), str: str('a\u0000\nb'),
+    apps: macSlicers([path.join(outside, 'Applications'), path.join(outside, 'none')]).map((s) => [s.title, path.relative(outside, s.path).split(path.sep).join('/')]),
   }));
 })();
 """
@@ -119,6 +120,8 @@ def test_desktop_shell_guards(tmp_path):
     (home / "settings.yaml").write_text("# head\nlanguage: zh\ntheme: dark\n", encoding="utf-8")
     for f in (home / "a.txt", home / "a.stl", outside / "b.txt"):
         f.write_text("x")
+    for app in ("BambuStudio.app", "Notes.app", "Original Prusa Drivers/PrusaSlicer.app", "UltiMaker Cura.app"):
+        (outside / "Applications" / app).mkdir(parents=True)
     (tmp_path / "run.js").write_text(SHELL, encoding="utf-8")
     r = subprocess.run(["node", str(tmp_path / "run.js"), str(ROOT / "app" / "main.js"), str(home), str(outside)], capture_output=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr
@@ -131,6 +134,7 @@ def test_desktop_shell_guards(tmp_path):
     assert all(x[k] for k in ("dots", "other", "relative", "gone", "number")), "a path outside the workspace was opened"
     assert x["program"] and x["file"], "a program that nobody picked was started"
     assert x["plain"] == "New\nOne & <two>\nThree" and x["str"] == "a b"
+    assert x["apps"] == [["Bambu Studio", "Applications/BambuStudio.app"], ["PrusaSlicer", "Applications/Original Prusa Drivers/PrusaSlicer.app"], ["Cura", "Applications/UltiMaker Cura.app"]], "slicers of macOS"
 
 
 def test_icon_has_every_size():

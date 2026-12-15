@@ -2,6 +2,10 @@
 
 Newest version first.
 
+## Not released yet
+
+- AutoRobot also runs from the source on a Mac: `bash scripts/setup.sh`, then `AutoRobot.command`. The window has no title bar there, shortcuts use the command key, keys are stored in the login keychain, and slicers are found in the Applications folders. Only the start was tried on a Mac so far.
+
 ## 1.0.0
 
 AutoRobot runs from the source on Windows: `scripts\setup.ps1`, then `AutoRobot.cmd`. There is no installer.

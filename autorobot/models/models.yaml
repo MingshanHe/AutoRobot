@@ -1,4 +1,4 @@
-# Built-in providers and models. Keys are never written here: they are saved in Windows Credential Manager or read from environment variables.
+# Built-in providers and models. Keys are never written here: they are saved in Windows Credential Manager or the macOS keychain, or read from environment variables.
 # price: US dollars per million tokens. Without a price the app shows "cost unknown" and only the token limit applies.
 # verified: false means that the model name was not tried with a real account. Use "Test" in Settings to see the names your key can use.
 

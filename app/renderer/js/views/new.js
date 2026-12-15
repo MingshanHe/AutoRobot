@@ -1,6 +1,6 @@
 // A new project: describe it, look at the goals, start. Also the goal editor that projects use later.
 import { drawing } from '../art.js';
-import { $, clone, debounce, html } from '../core.js';
+import { $, clone, debounce, html, keys } from '../core.js';
 import { t, tm, tx } from '../i18n.js';
 import { call, chooseFile } from '../rpc.js';
 import { S, anyModel, attempt, busy, during, go, model, openProject, render, setting, startRun, takeFile, toast } from '../state.js';
@@ -34,7 +34,7 @@ export function pgNew() {
   const off = busy.has('start') || busy.has('goals'), d = tools(), m = model(val('model')), n = N.goals.length + N.notes.length;
   const col = (label, body, note = '') => html`<div><span class="sm dim">${label}</span>${body}<div class="sm dim nt">${note}</div></div>`;
   return html`<div class="pg" data-k="new"><div class="wd one"><h1>${t('What should your robot do?')}</h1><p class="lead2">${t('One text is enough. AutoRobot designs the robot, checks it in simulation and gives you the files to print.')}</p>
-  <div class="ask"><textarea id="brief" data-i="brief" aria-label="${t('Description')}" placeholder="${t('For example: a small arm on a table that moves a 180 g camera around a 50 mm circle in 8 seconds')}">${N.text}</textarea>${N.files.length > 0 && html`<div class="row wrap" style="margin-bottom:8px">${N.files.map((f, i) => html`<span class="chip">${f.name}<button type="button" data-a="unattach|${i}" aria-label="${t('Remove')}">×</button></span>`)}</div>`}<div class="row">${lk('attach', t('Attach a sketch or photo'), 'sm')}<span class="sp"></span><span class="sm dim">Ctrl Enter</span>${bt('start', busy.has('start') ? spinner : t('Start'), 'p', { off })}</div></div>
+  <div class="ask"><textarea id="brief" data-i="brief" aria-label="${t('Description')}" placeholder="${t('For example: a small arm on a table that moves a 180 g camera around a 50 mm circle in 8 seconds')}">${N.text}</textarea>${N.files.length > 0 && html`<div class="row wrap" style="margin-bottom:8px">${N.files.map((f, i) => html`<span class="chip">${f.name}<button type="button" data-a="unattach|${i}" aria-label="${t('Remove')}">×</button></span>`)}</div>`}<div class="row">${lk('attach', t('Attach a sketch or photo'), 'sm')}<span class="sp"></span><span class="sm dim">${keys('Ctrl Enter')}</span>${bt('start', busy.has('start') ? spinner : t('Start'), 'p', { off })}</div></div>
   <ol class="way">${WAY().map(([a, b], i) => html`<li><span class="no">${i + 1}</span><b>${a}</b><span class="sm dim">${b}</span></li>`)}</ol>
   <div class="set3">${col(t('Model'), pick('nset|model', modelOptions(false), val('model'), t('Model')), m?.ready && m.adapter !== 'scripted' ? '' : html`<span class="red">${t('This model has no key yet.')}</span> ${lk('pane|AI models', t('Add a key'))}`)}
   ${d?.on === false ? '' : col(t('Design tool'), pick('ntool', TOOLS(), d?.choice || 'auto', t('Design tool'), { off: !d }), toolNote(d))}${col(t('Printer'), pick('nset|printer', printerOptions(), val('printer') || S.app.printers[0]?.id, t('Printer')))}</div>

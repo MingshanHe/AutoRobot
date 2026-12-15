@@ -18,6 +18,6 @@ You do not have to change this repository to add a check or a tool. Write a modu
 
 **Dependencies.** Change `pyproject.toml`, then write `requirements.lock` and `requirements-dev.lock` again with the `uv pip compile` command in their first line. Keep `mujoco` at the same version as `app/renderer/vendor/mujoco`.
 
-**A new version.** Set the version in `autorobot/__init__.py`, `pyproject.toml`, `app/package.json` and `app/package-lock.json`, and write the changes at the top of `CHANGELOG.md`. There is no installer: people run AutoRobot from the source.
+**A new version.** Set the version in `autorobot/__init__.py`, `pyproject.toml`, `app/package.json` and `app/package-lock.json`, and write the changes at the top of `CHANGELOG.md`. There is no installer: people run AutoRobot from the source, on Windows and on a Mac.
 
 By contributing you agree that your work is published under the [Apache License 2.0](LICENSE).

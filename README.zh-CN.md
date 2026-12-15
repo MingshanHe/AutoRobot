@@ -14,7 +14,9 @@ AutoRobot 让 AI 模型设计能 3D 打印的小型机器人。你用文字描�
 
 ## 开始使用
 
-没有安装包，AutoRobot 直接从这个文件夹运行。需要 Windows、[Python 3.12](https://www.python.org) 和 22 或更新版本的 [Node.js](https://nodejs.org)。
+没有安装包，AutoRobot 直接从这个文件夹运行。需要 Windows 或 macOS、[Python 3.12](https://www.python.org) 和 22 或更新版本的 [Node.js](https://nodejs.org)。
+
+Windows：
 
 ```powershell
 git clone https://github.com/MingshanHe/AutoRobot
@@ -23,9 +25,18 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 .\AutoRobot.cmd
 ```
 
-`scripts\setup.ps1` 会在用户文件夹的 `.venvs\autorobot` 里建一个 Python 环境，并装好窗口要用的 Electron。拉取新版本后再运行一次即可。
+Mac：
 
-不开窗口也能用，在浏览器或命令行里都行：
+```bash
+git clone https://github.com/MingshanHe/AutoRobot
+cd AutoRobot
+bash scripts/setup.sh
+open AutoRobot.command
+```
+
+安装脚本会在用户文件夹的 `.venvs/autorobot` 里建一个 Python 环境，并装好窗口要用的 Electron。拉取新版本后再运行一次即可。Mac 上没有 Python 3.12 时，如果装了 [uv](https://docs.astral.sh/uv/)，脚本会用它取一个。
+
+不开窗口也能用，在浏览器或命令行里都行。Mac 上的 Python 是 `~/.venvs/autorobot/bin/python`。
 
 ```powershell
 $py = "$HOME\.venvs\autorobot\Scripts\python.exe"
@@ -69,6 +80,7 @@ $py = "$HOME\.venvs\autorobot\Scripts\python.exe"
 - 真实的打印。打印机配置里的公差是经验值，要等你量过自己的打印机才准。
 - 和真实的 GitHub 同步。只对着模拟的 GitHub 测过。
 - Windows 10。目前只在 Windows 11 上用过。
+- macOS 只试过启动。在 Apple 芯片的 macOS 26 上测试全部通过，窗口能打开。真实模型的运行、Fusion 和切片软件还没有在 Mac 上试过。
 
 另外要知道：
 
@@ -82,7 +94,7 @@ $py = "$HOME\.venvs\autorobot\Scripts\python.exe"
 
 Claude、OpenAI 和 Gemini 已经内置。其他服务走 OpenAI 兼容的地址，本机模型通过 Ollama 或 vLLM 使用。在**设置 > AI 模型**里填密钥，再点**测试**，就能看到它可以用哪些模型。
 
-密钥存在 Windows 凭据管理器里，不同步，不写进日志，保存后也不再显示。`ANTHROPIC_API_KEY` 这类环境变量同样有效。
+密钥存在 Windows 凭据管理器里，Mac 上存在登录钥匙串里，不同步，不写进日志，保存后也不再显示。`ANTHROPIC_API_KEY` 这类环境变量同样有效。
 
 运行产生的费用由你付给模型服务商。可以设费用、版本数、轮数和时间的上限。没有价格的模型显示“费用未知”，只按 token 数限制。
 
